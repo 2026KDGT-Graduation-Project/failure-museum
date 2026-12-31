@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('自分の展示室')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<h1>自分の展示室</h1>
+
+		<!-- 0件のとき（AC-23） -->
+		<th:block th:if="${posts.isEmpty()}">
+			<p class="empty">まだ展示していません</p>
+			<a class="btn btn-primary" th:href="@{/posts/new}">失敗を展示する</a>
+		</th:block>
+
+		<ul class="cards">
+			<li class="card" th:each="p : ${posts}">
+				<a th:href="@{/posts/{id}(id=${p.id})}">
+					<span class="badge" th:text="${p.category.name}">カテゴリ</span>
+					<h2 th:text="${p.aiTitle}">タイトル</h2>
+				</a>
+
+				<!-- 種類ごとの件数（AC-22） -->
+				<p class="reaction-summary">
+					<span th:each="t : ${reactionTypes}">
+						<span aria-hidden="true" th:text="${t.icon}">🤝</span>
+						<span th:text="${t.label + ' ' + counts.get(p.id).get(t)}">共感 0</span>
+					</span>
+				</p>
+
+				<!-- 削除は確認ダイアログを出す（AC-19, AC-20） -->
+				<form method="post" th:action="@{/posts/{id}/delete(id=${p.id})}"
+					onsubmit="return confirm('この展示品を削除しますか？削除すると元に戻せません。');">
+					<button type="submit" class="btn btn-danger">削除</button>
+				</form>
+			</li>
+		</ul>
+	</main>
+</body>
+
+</html>

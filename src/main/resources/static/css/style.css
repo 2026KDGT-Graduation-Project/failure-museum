@@ -1,0 +1,186 @@
+/* ===== 色はここだけ変えれば全画面に反映される ===== */
+:root {
+    --text: #000;
+    --sub: #3d3d3d;
+    --bg: #aed1fc;            /* 背景の水色 */
+    --card: #fff;
+    --line: #d5dbe3;          /* カード内などの控えめな線 */
+    --header: #f07430;        /* ヘッダーのオレンジ */
+    --accent: #f0852d;        /* カテゴリ・カードの枠 */
+    --accent-soft: #fff0e3;   /* バッジなどの薄いオレンジ */
+    --primary: #636363;       /* 「失敗を展示する」の背景 */
+    --primary-line: #000;
+    --secondary-line: #e8352b; /* 「自分の展示室」の赤枠 */
+    --danger: #9b1c15;
+}
+
+/* ===== 基本 ===== */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Noto Sans JP", "Hiragino Sans", -apple-system, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+}
+main { max-width: 884px; margin: 0 auto; padding: 24px 30px 64px; }  /* 中身の幅は 824px */
+h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.4; text-align: center; }
+h1:has(+ .lead) { margin-bottom: 4px; font-size: 2.5rem; }  /* トップの「失敗博物館」だけ大きく */
+h2 { margin: 12px 0 8px; font-size: 1.5rem; line-height: 1.4; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #0b4fa8; outline-offset: 2px; }
+
+/* ===== ヘッダー ===== */
+.site-header {
+    display: flex; flex-wrap: wrap; gap: 4px 16px;
+    align-items: center; justify-content: space-between;
+    min-height: 62px; padding: 8px 32px;
+    color: #fff; background: var(--header); font-weight: bold;
+}
+.site-header .logo { font-size: 1.375rem; text-decoration: none; }
+.site-header nav { display: flex; gap: 25px; font-size: 1.125rem; }
+.site-header nav a { text-underline-offset: 3px; }
+.site-header :focus-visible { outline-color: #000; }
+
+/* ===== 文章・メッセージ ===== */
+.lead { margin: 0 0 32px; font-size: 1.5rem; font-weight: 500; text-align: center; }
+.note { color: var(--sub); }
+h1 + .note { text-align: center; }
+.empty { padding: 24px 0; text-align: center; color: var(--sub); }
+.alert {
+    padding: 12px 16px; border-radius: 8px;
+    background: #fdecea; color: var(--danger); border: 2px solid var(--danger);
+}
+.field-error { color: var(--danger); font-weight: bold; margin-top: 4px; }
+
+/* ===== ボタン ===== */
+.btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 69px; margin: 12px 0; padding: 10px 16px;
+    font-family: inherit; font-size: 1.5rem; font-weight: bold; line-height: 1.4;
+    text-align: center; text-decoration: none;
+    color: var(--text); background: var(--card);
+    border: 3px solid var(--secondary-line); border-radius: 10px; cursor: pointer;
+}
+button.btn { display: block; min-height: 58px; font-size: 1.125rem; }  /* フォームのボタンは少し小さく */
+.btn-primary { color: #fff; background: var(--primary); border-color: var(--primary-line); }
+.btn-text { border-color: transparent; background: transparent; text-decoration: underline; }
+button.btn-danger {  /* 削除：ほかの赤枠ボタンと区別するため、小さく・赤文字にする */
+    width: auto; min-height: 44px; margin: 12px 0 0 auto; padding: 6px 24px;
+    font-size: 1rem; color: var(--danger); border: 1px solid var(--danger); border-radius: 8px;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+@media (hover: hover) {
+    .btn:not(:disabled):hover { filter: brightness(.93); }
+    .btn-text:not(:disabled):hover { filter: none; text-decoration-thickness: 2px; }
+    .category-list a:hover, a.card:hover, .tabs a:not(.active):hover,
+    button.reaction:hover { background: var(--accent-soft); }
+}
+
+/* ===== トップ：カテゴリ ===== */
+.category-list {
+    list-style: none; margin: 0 0 32px; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px;
+}
+.category-list a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 72px; padding: 8px; font-size: 1.25rem; font-weight: bold;
+    line-height: 1.4; text-align: center; text-decoration: none;
+    background: var(--card); border: 2px solid var(--accent); border-radius: 8px;
+}
+
+/* ===== 展示室：タブとカード ===== */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.tabs a {
+    padding: 6px 16px; font-weight: bold; text-decoration: none;
+    border: 2px solid var(--accent); border-radius: 999px; background: var(--card);
+}
+.tabs a.active { color: #fff; background: var(--primary); border-color: var(--primary-line); }
+
+.cards { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.card {
+    display: block; padding: 16px 20px; text-decoration: none;
+    background: var(--card); border: 2px solid var(--accent); border-radius: 10px;
+}
+.card h2 { margin: 8px 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.card p { margin: 0; color: var(--sub); }
+.card a { display: block; text-decoration: none; }
+
+.badge {
+    display: inline-block; padding: 2px 12px; font-size: .85rem; font-weight: bold;
+    background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 999px;
+}
+
+/* ===== 展示品（詳細・プレビュー） ===== */
+.exhibit {
+    padding: 24px; margin-bottom: 20px;
+    background: var(--card); border: 2px solid var(--accent); border-radius: 10px;
+}
+.exhibit h1, .exhibit h2 {
+    margin: 12px 0 8px; font-size: 1.5rem; text-align: left; overflow-wrap: anywhere;
+}
+.exhibit .description { color: var(--sub); }
+.exhibit .body {
+    white-space: pre-wrap; overflow-wrap: anywhere;  /* 改行をそのまま、長い英数字も折り返す */
+    margin-bottom: 0; padding-top: 16px; border-top: 2px dashed var(--accent);
+}
+
+/* ===== リアクション ===== */
+.reactions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+.reactions form { margin: 0; }
+.reaction {
+    display: inline-flex; gap: 6px; align-items: center;
+    padding: 10px 16px; font-family: inherit; font-size: 1rem; color: var(--text);
+    background: var(--card); border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.reaction.pressed {  /* 色だけに頼らない：太字と太い枠でも示す（NFR-12） */
+    font-weight: bold; background: var(--accent-soft);
+    border-color: var(--primary-line); box-shadow: inset 0 0 0 1px var(--primary-line);
+}
+.reaction.static { cursor: default; }
+.reaction .count { font-variant-numeric: tabular-nums; }
+.reaction-summary { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--sub); }
+
+
+.label { display: block; padding: 0; font-size: 1.125rem; font-weight: bold; margin: 20px 0 8px; }
+textarea {
+    width: 100%; padding: 14px; font-family: inherit; font-size: 1rem; line-height: 1.6;
+    color: var(--text); background: var(--card);
+    border: 2px solid var(--accent); border-radius: 8px; resize: vertical;
+}
+textarea::placeholder { color: #666; }
+.counter { margin: 4px 0 0; text-align: right; color: var(--sub); }
+fieldset { border: none; padding: 0; margin: 0 0 24px; min-width: 0; }
+.radio {
+    display: flex; gap: 10px; align-items: center;
+    padding: 12px 16px; margin-bottom: 8px; cursor: pointer;
+    background: var(--card); border: 2px solid var(--accent); border-radius: 8px;
+}
+.radio input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+.radio:has(input:checked) { font-weight: bold; background: var(--accent-soft); border-color: var(--primary-line); }
+
+/* ===== 相談窓口 ===== */
+.notice {
+    padding: 16px 20px; margin-bottom: 24px;
+    background: var(--card); border: 2px solid var(--accent); border-radius: 10px;
+}
+.notice h2 { margin-top: 0; font-size: 1.25rem; }
+.notice ul { margin: 0; padding-left: 1.3em; }
+
+/* ===== スマホ（Figma: iPhone 17 / 幅402px） ===== */
+@media (max-width: 640px) {
+    .site-header { padding: 8px 17px; }
+    .site-header nav { gap: 17px; }
+    /* 1行に収まるよう、画面幅に合わせて縮める */
+    .lead { margin: 0 -20px 32px; font-size: min(4.4vw, 1.125rem); }
+    .category-list { grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-bottom: 24px; }
+    .exhibit { padding: 20px; }
+}
+@media (max-width: 374px) {
+    main { padding-left: 20px; padding-right: 20px; }
+    .lead { margin-left: -12px; margin-right: -12px; }
+    .site-header .logo { font-size: 1.2rem; }
+    .site-header nav { gap: 12px; font-size: 1rem; }
+    .category-list { gap: 12px; }
+    .category-list a { font-size: 1.125rem; }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ようこそ | 失敗博物館</title>
+	<style>
+		body {
+			margin: 0;
+			padding: 24px 30px 64px;
+			font-family: "Noto Sans JP", "Hiragino Sans", -apple-system, sans-serif;
+			line-height: 1.7;
+			color: #000;
+			background: #aed1fc;
+		}
+
+		main {
+			max-width: 824px;
+			margin: 0 auto;
+		}
+
+		h1 {
+			font-size: clamp(1.6rem, 7.5vw, 2.5rem);
+			line-height: 1.4;
+			margin: 0 0 4px;
+			text-align: center;
+		}
+
+		.lead {
+			margin: 0 -20px 32px;
+			font-size: clamp(0.8rem, 4.4vw, 1.5rem);
+			font-weight: 500;
+			text-align: center;
+		}
+
+		h2 {
+			font-size: 1.25rem;
+			line-height: 1.4;
+			margin: 0 0 8px;
+		}
+
+		ul,
+		ol {
+			margin: 0;
+			padding-left: 1.4em;
+		}
+
+		section {
+			margin-bottom: 16px;
+			padding: 16px 20px;
+			background: #fff;
+			border: 2px solid #f0852d;
+			border-radius: 10px;
+		}
+
+		.notice {
+			border: 3px solid #e8352b;
+		}
+
+		.notice p {
+			margin: 0 0 8px;
+		}
+
+		.start {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 69px;
+			margin-top: 32px;
+			font-size: 1.5rem;
+			font-weight: bold;
+			color: #fff;
+			background: #636363;
+			border: 3px solid #000;
+			border-radius: 10px;
+			text-decoration: none;
+		}
+
+		.start:focus-visible {
+			outline: 3px solid #0b4fa8;
+			outline-offset: 2px;
+		}
+	</style>
+</head>
+
+<body>
+	<main>
+		<h1>失敗博物館へようこそ</h1>
+		<p class="lead">あなたの失敗は、誰かの「救われた」になる。</p>
+
+		<section>
+			<h2>使い方</h2>
+			<ol>
+				<li>失敗を200文字以内で書いて、カテゴリを選びます</li>
+				<li>AIの学芸員が、展示品のタイトルと解説を付けます</li>
+				<li>内容を確認して「公開する」を押すと、展示室に並びます</li>
+				<li>ほかの人の展示品には「共感」「わかる笑」「救われた」を返せます</li>
+			</ol>
+		</section>
+
+		<section>
+			<h2>投稿のルール</h2>
+			<ul>
+				<li>名前・学校名・連絡先など、誰か分かることは書かないでください</li>
+				<li>人を傷つける内容は公開されません</li>
+				<li>投稿はあとから「自分の展示室」で削除できます</li>
+			</ul>
+		</section>
+
+		<section class="notice">
+			<h2>ご注意ください</h2>
+			<p>このサービスは相談サービスではありません。つらい気持ちが続くときは、身近な人や専門の相談窓口に話してください。</p>
+			<p>ログインはありません。あなたの投稿は、このブラウザで見分けています。別のブラウザやシークレットモードで開いたり、ブラウザのデータを消したりすると、前の投稿を管理できなくなります。</p>
+		</section>
+
+		<a class="start" th:href="@{/}">はじめる</a>
+	</main>
+</body>
+
+</html>

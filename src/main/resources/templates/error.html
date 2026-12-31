@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('エラー')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<!-- 共通のエラー画面（NFR-15）。スタックトレースなどの内部情報は出さない -->
+		<th:block th:switch="${status}">
+			<h1 th:case="400">リクエストの内容が正しくありません</h1>
+			<h1 th:case="403">この操作はできません</h1>
+			<h1 th:case="404">この展示品は見つかりません</h1>
+			<h1 th:case="409">今はこの操作ができません</h1>
+			<h1 th:case="429">少し時間をおいてください</h1>
+			<h1 th:case="*">エラーが発生しました</h1>
+		</th:block>
+
+		<th:block th:switch="${status}">
+			<p th:case="403">ページを開き直してから、もう一度お試しください。</p>
+			<p th:case="404">削除されたか、URLが間違っている可能性があります。</p>
+			<p th:case="409">画面を開き直して、最新の状態を確認してください。</p>
+			<p th:case="429">投稿は1分に1件までです。</p>
+			<p th:case="*">時間をおいて、もう一度お試しください。</p>
+		</th:block>
+
+		<a class="btn btn-primary" th:href="@{/}">トップにもどる</a>
+	</main>
+</body>
+
+</html>

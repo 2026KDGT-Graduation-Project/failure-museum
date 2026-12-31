@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('展示室')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<h1>展示室</h1>
+
+		<nav class="tabs" aria-label="カテゴリ">
+			<a th:href="@{/posts}" th:classappend="${categoryId == null} ? 'active'"
+				th:attr="aria-current=${categoryId == null ? 'page' : null}">すべて</a>
+			<a th:each="c : ${categories}" th:href="@{/posts(categoryId=${c.id})}" th:text="${c.name}"
+				th:classappend="${categoryId == c.id} ? 'active'"
+				th:attr="aria-current=${categoryId == c.id ? 'page' : null}">カテゴリ</a>
+		</nav>
+
+		<p class="empty" th:if="${posts.isEmpty()}">まだ展示品がありません</p>
+
+		<ul class="cards">
+			<li th:each="p : ${posts}">
+				<a class="card" th:href="@{/posts/{id}(id=${p.id})}">
+					<span class="badge" th:text="${p.category.name}">カテゴリ</span>
+					<h2 th:text="${p.aiTitle}">タイトル</h2>
+					<p th:text="${p.aiDescription}">解説</p>
+				</a>
+			</li>
+		</ul>
+
+		<a class="btn" th:if="${hasNext}" th:href="@{/posts(categoryId=${categoryId}, page=${page + 1})}">次の20件を見る</a>
+	</main>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('失敗を展示する')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<h1>失敗を展示する</h1>
+		<p class="note">名前やニックネームは入りません。誰か分かることは書かないでください。</p>
+
+		<!-- NG・AIエラーのメッセージ（AC-04, AC-10） -->
+		<p class="alert" role="alert" th:if="${errorMessage}" th:text="${errorMessage}">エラー</p>
+
+		<!-- th:action で書くと CSRF トークンが自動で入る（NFR-18） -->
+		<form id="post-form" method="post" th:action="@{/posts}" th:object="${postForm}">
+
+			<label for="body" class="label">あなたの失敗</label>
+			<textarea id="body" th:field="*{body}" rows="7" maxlength="200" required
+				placeholder="例：面接で緊張しすぎて、自分の名前を言い間違えた"></textarea>
+			<p class="counter" aria-live="polite">残り <span id="remaining">200</span> 文字</p>
+			<p class="field-error" th:if="${#fields.hasErrors('body')}" th:errors="*{body}">本文のエラー</p>
+
+			<fieldset>
+				<legend class="label">カテゴリ</legend>
+				<label class="radio" th:each="c : ${categories}">
+					<input type="radio" th:field="*{categoryId}" th:value="${c.id}" required>
+					<span th:text="${c.name}">カテゴリ</span>
+				</label>
+			</fieldset>
+			<p class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}">カテゴリのエラー</p>
+
+			<button type="submit" id="submit-btn" class="btn btn-primary">展示化する</button>
+		</form>
+	</main>
+
+	<!-- JavaScriptは最小限（CON-03）：残り文字数、空のときのメッセージ、送信中のボタン無効化 -->
+	<script>
+		const form = document.getElementById('post-form');
+		const body = document.getElementById('body');
+		const remaining = document.getElementById('remaining');
+		const submitBtn = document.getElementById('submit-btn');
+
+		function updateRemaining() {
+			remaining.textContent = 200 - body.value.length;
+		}
+		body.addEventListener('input', () => {
+			body.setCustomValidity('');
+			updateRemaining();
+		});
+		// 空のまま押したときのメッセージ（AC-02）
+		body.addEventListener('invalid', () => {
+			if (body.value.trim() === '') {
+				body.setCustomValidity('本文を入力してください');
+			}
+		});
+		// 送信したらボタンを押せなくする（AC-07）
+		form.addEventListener('submit', () => {
+			submitBtn.disabled = true;
+			submitBtn.textContent = '展示化しています…';
+		});
+		// ブラウザの「戻る」で戻ってきたときに、ボタンを元に戻す
+		window.addEventListener('pageshow', () => {
+			submitBtn.disabled = false;
+			submitBtn.textContent = '展示化する';
+		});
+		updateRemaining();
+	</script>
+</body>
+
+</html>

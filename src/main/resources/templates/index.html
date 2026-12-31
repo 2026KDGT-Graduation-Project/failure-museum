@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('トップ')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<h1>失敗博物館</h1>
+		<p class="lead">あなたの失敗は、誰かの「救われた」になる。</p>
+
+		<a class="btn btn-primary" th:href="@{/posts/new}">失敗を展示する</a>
+
+		<h2>展示室を見る</h2>
+		<ul class="category-list">
+			<li><a th:href="@{/posts}">すべて</a></li>
+			<li th:each="c : ${categories}">
+				<a th:href="@{/posts(categoryId=${c.id})}" th:text="${c.name}">カテゴリ</a>
+			</li>
+		</ul>
+
+		<a class="btn" th:href="@{/me}">自分の展示室</a>
+	</main>
+</body>
+
+</html>

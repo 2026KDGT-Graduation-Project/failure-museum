@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('話せる場所があります')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<h1>話せる場所があります</h1>
+		<p>書いてくれた内容から、とてもつらい気持ちが伝わってきました。この投稿は公開していません。</p>
+		<p>失敗博物館は相談サービスではありませんが、あなたの話を聞いてくれる場所があります。
+			一人で抱えずに、身近な人や相談窓口に話してみてください。</p>
+
+		<!-- 【要決定】載せる窓口はチームで決める（21章）。下は候補の例 -->
+		<section class="notice">
+			<h2>相談できる窓口</h2>
+			<ul>
+				<li><a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener">
+						まもろうよ こころ（厚生労働省）</a>：電話やSNSで相談できる窓口がまとめられています</li>
+			</ul>
+		</section>
+
+		<a class="btn" th:href="@{/}">トップにもどる</a>
+	</main>
+</body>
+
+</html>

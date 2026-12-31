@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('プレビュー')}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<h1>展示前の確認</h1>
+		<p class="note">まだ公開されていません。この内容で展示してよいか確認してください。</p>
+
+		<!-- 作り直しでAIが使えなかったとき -->
+		<p class="alert" role="alert" th:if="${aiMessage}" th:text="${aiMessage}">メッセージ</p>
+
+		<article class="exhibit">
+			<span class="badge" th:text="${post.category.name}">カテゴリ</span>
+			<h2 th:text="${post.aiTitle}">タイトル</h2>
+			<p class="description" th:text="${post.aiDescription}">解説</p>
+			<p class="body" th:text="${post.body}">本文</p>
+		</article>
+
+		<form method="post" th:action="@{/posts/{id}/publish(id=${post.id})}">
+			<button type="submit" class="btn btn-primary">公開する</button>
+		</form>
+
+		<!-- 作り直しは3回まで（AC-08） -->
+		<form method="post" th:action="@{/posts/{id}/regenerate(id=${post.id})}">
+			<button type="submit" class="btn" th:disabled="${remaining le 0}">
+				タイトルを作り直す（残り<span th:text="${remaining}">3</span>回）
+			</button>
+		</form>
+		<p class="note" th:if="${remaining le 0}">作り直しは3回までです</p>
+
+		<form method="post" th:action="@{/posts/{id}/cancel(id=${post.id})}">
+			<button type="submit" class="btn btn-text">やめる（本文を書き直す）</button>
+		</form>
+	</main>
+</body>
+
+</html>

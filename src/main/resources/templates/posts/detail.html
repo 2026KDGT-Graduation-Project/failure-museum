@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head(${post.aiTitle})}"></head>
+
+<body>
+	<header th:replace="~{fragments :: header}"></header>
+	<main>
+		<!-- 本文・AIの文は必ず th:text で出す。th:utext は使わない（NFR-17） -->
+		<article class="exhibit">
+			<span class="badge" th:text="${post.category.name}">カテゴリ</span>
+			<h1 th:text="${post.aiTitle}">タイトル</h1>
+			<p class="description" th:text="${post.aiDescription}">解説</p>
+			<p class="body" th:text="${post.body}">本文</p>
+		</article>
+
+		<section class="reactions" aria-label="リアクション">
+			<th:block th:each="t : ${reactionTypes}">
+				<!-- 他人の展示品：押せるボタン（AC-15, AC-16） -->
+				<form th:unless="${mine}" method="post"
+					th:action="@{/posts/{id}/reactions/{type}(id=${post.id}, type=${t.name()})}">
+					<button type="submit" class="reaction" th:classappend="${myReactions.contains(t)} ? 'pressed'"
+						th:attr="aria-pressed=${myReactions.contains(t)},aria-label=${t.label + ' ' + counts.get(t) + '件'}">
+						<span aria-hidden="true" th:text="${t.icon}">🤝</span>
+						<span th:text="${t.label}">共感</span>
+						<span class="count" th:text="${counts.get(t)}">0</span>
+					</button>
+				</form>
+				<!-- 自分の展示品：ボタンは出さず、件数だけ（AC-17） -->
+				<div th:if="${mine}" class="reaction static">
+					<span aria-hidden="true" th:text="${t.icon}">🤝</span>
+					<span th:text="${t.label}">共感</span>
+					<span class="count" th:text="${counts.get(t)}">0</span>
+				</div>
+			</th:block>
+		</section>
+
+		<a class="btn" th:href="@{/posts}">展示室にもどる</a>
+	</main>
+</body>
+
+</html>
